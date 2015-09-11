@@ -1,6 +1,6 @@
 Protocol Flow Chart
 ===================
-
+```
 [is loggedin]->yes[handle persistence]
 [handle persistence]->always[check req fields]
 
@@ -19,7 +19,7 @@ Protocol Flow Chart
 [has required fields]->false[ERROR2]
 [has required fields]->true[handle seq-reset (no gap-fill)]
 ...
-
+```
 
 
 

@@ -17,8 +17,19 @@ Protocol Flow Chart
 
 [handle persistence]->always[has required fields]
 [has required fields]->false[ERROR2]
-[has required fields]->true[handle seq-reset (no gap-fill)]
-...
+
+[has required fields]->seq-reset[handle seq-reset]
+[has required fields]->not seq-reset[check seqnums]
+
+[check seqnums]->expected[process msg]
+[check seqnums]->too low[ERROR3]
+[check seqnums]->too high[request resend]
+[check seqnums]--[<note>what if posdup?]
+
+[process msg]->seq-reset[handle seq-reset]
+[process msg]->test-request[handle test-request]
+[process msg]->resend-request[handle resend-request]
+[process msg]->logout[handle logout]
 ```
 
 

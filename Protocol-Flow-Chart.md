@@ -29,7 +29,6 @@ Protocol Flow Chart
 [process msg]->test-request[handle test-request]
 [process msg]->resend-request[handle resend-request]
 [process msg]->logout[handle logout]
-
 ```
 
 
